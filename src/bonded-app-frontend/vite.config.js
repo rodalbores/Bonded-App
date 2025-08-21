@@ -141,8 +141,8 @@ export default defineConfig({
     EnvironmentPlugin("all", { prefix: "CANISTER_" }),
     EnvironmentPlugin("all", { prefix: "DFX_" }),
     EnvironmentPlugin("all", { prefix: "VITE_" }),
-    // Plugin to fix elliptic curve field errors
-    ellipticCurvePatchPlugin(),
+    // ellipticCurvePatchPlugin disabled due to breaking transforms in @noble/curves
+    // ellipticCurvePatchPlugin(),
     // NUCLEAR BigInt elimination - apply to ALL files including dependencies
     {
       name: 'ultimate-bigint-elimination',
