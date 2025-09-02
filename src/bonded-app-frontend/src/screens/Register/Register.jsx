@@ -1,3 +1,4 @@
+import { getNFIDProvider } from './NFIDProvider';
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CustomTextField } from "../../components/CustomTextField/CustomTextField";
@@ -5,12 +6,14 @@ import icpUserService from "../../services/icpUserService";
 import { AuthClient } from "@dfinity/auth-client";
 import "./style.css";
 
+
+
+
 export const Register = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [authClient, setAuthClient] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -37,10 +40,6 @@ export const Register = () => {
     setEmail(e.target.value);
   };
 
-  const handlePasswordChange = (e) => {
-    setPassword(e.target.value);
-  };
-
   // Enhanced navigation with fallbacks
   const handleBackNavigation = () => {
     // Try multiple navigation methods
@@ -52,14 +51,13 @@ export const Register = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
     
     // Basic validation
     const newErrors = {};
     if (!fullName.trim()) newErrors.fullName = "Name is required";
     if (!email.trim()) newErrors.email = "Email is required";
-    if (!password.trim()) newErrors.password = "Password is required";
     
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -79,7 +77,6 @@ export const Register = () => {
       const registrationData = {
         fullName,
         email,
-        password, // In production, this should be hashed
         timestamp: Date.now()
       };
       
@@ -189,9 +186,6 @@ export const Register = () => {
               console.log('🔍 Navigating to partner-invite (normal registration)');
               navigate("/partner-invite");
             }
-          } catch (error) {
-            console.error('🔍 Registration error:', error);
-            setErrors({ submit: "Registration successful, but setup failed. Please try again." });
           } finally {
             console.log('🔍 Registration flow completed, setting loading to false');
             setIsLoading(false);
@@ -207,6 +201,71 @@ export const Register = () => {
       await authClient.login(loginOptions);
     } catch (error) {
       setErrors({ submit: "Failed to start authentication. Please try again." });
+      setIsLoading(false);
+    }
+  };
+
+  const handleRegisterWithNFID = async (e) => {
+    e.preventDefault();
+    // validate name/email locally
+    const newErrors = {};
+    if (!fullName.trim()) newErrors.fullName = 'Name is required';
+    if (!email.trim()) newErrors.email = 'Email is required';
+    if (Object.keys(newErrors).length) {
+      setErrors(newErrors);
+      return;
+    }
+    if (!authClient) {
+      setErrors({ submit: 'Authentication service not ready. Please refresh the page.' });
+      return;
+    }
+    setIsLoading(true);
+    try {
+      await authClient.login({
+        identityProvider: getNFIDProvider(),
+        maxTimeToLive: BigInt(7 * 24 * 60 * 60 * 1_000_000_000), // 7 days in nanoseconds
+        windowOpenerFeatures: 
+          `left=${window.screen.width/2 - 200},top=${window.screen.height/2 - 300},` +
+          `toolbar=0,location=0,menubar=0,width=400,height=600`,
+        onSuccess: async () => {
+          try {
+            // reconfigure your API service with the new identity
+            const identity = authClient.getIdentity();
+            const apiModule = await import('../../services/api.js');
+            apiModule.default.isAuthenticated = true;
+            apiModule.default.identity = identity;
+            apiModule.default.authClient = authClient;
+            
+            // initialize and register user on the canister if necessary
+            await icpUserService.initialize();
+            await icpUserService.registerUser();
+            
+            // store basic profile data
+            const profileData = {
+              fullName: fullName.trim(),
+              email: email.trim(),
+              hasBasicInfo: true,
+              timestamp: Date.now(),
+            };
+            await icpUserService.updateUserSettings({
+              profile_metadata: JSON.stringify(profileData),
+            });
+
+            // navigate to next step in your onboarding flow
+            navigate(fromInvite ? '/profile-setup' : '/partner-invite');
+          } catch (err) {
+            setErrors({ submit: 'Registration successful, but setup failed. Please try again.' });
+          } finally {
+            setIsLoading(false);
+          }
+        },
+        onError: () => {
+          setErrors({ submit: 'NFID authentication failed. Please try again.' });
+          setIsLoading(false);
+        },
+      });
+    } catch (err) {
+      setErrors({ submit: 'Failed to start NFID authentication. Please try again.' });
       setIsLoading(false);
     }
   };
@@ -295,7 +354,7 @@ export const Register = () => {
           </div>
         )}
 
-        <form className="register-form" onSubmit={handleSubmit}>
+        <form className="register-form" onSubmit={handleRegisterWithNFID}>
           <CustomTextField
             label="Full Name"
             placeholder="Enter your full name"
@@ -317,17 +376,6 @@ export const Register = () => {
             className={`form-field ${errors.email ? "input-error" : ""}`}
           />
 
-          <CustomTextField
-            label="Password"
-            placeholder="Choose a strong password"
-            type="password"
-            value={password}
-            onChange={handlePasswordChange}
-            required={true}
-            supportingText={errors.password || " "}
-            className={`form-field ${errors.password ? "input-error" : ""}`}
-          />
-
           <button 
             type="submit" 
             className={`create-account-button ${isLoading ? "loading" : ""}`}
@@ -337,7 +385,7 @@ export const Register = () => {
               <div className="button-content">
                 {isLoading && <div className="loading-spinner"></div>}
                 <div className="button-label">
-                  {isLoading ? "Creating Account..." : "Create Account"}
+                  {isLoading ? "Creating Account..." : "Register with NFID"}
                 </div>
               </div>
             </div>
