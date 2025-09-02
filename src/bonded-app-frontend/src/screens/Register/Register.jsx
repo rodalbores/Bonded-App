@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CustomTextField } from "../../components/CustomTextField/CustomTextField";
 import icpUserService from "../../services/icpUserService";
 import { AuthClient } from "@dfinity/auth-client";
+import { registerUserWithNFID } from "../../services/nfidAuth";
 import "./style.css";
 
 
@@ -207,6 +208,7 @@ export const Register = () => {
 
   const handleRegisterWithNFID = async (e) => {
     e.preventDefault();
+    
     // validate name/email locally
     const newErrors = {};
     if (!fullName.trim()) newErrors.fullName = 'Name is required';
@@ -215,57 +217,25 @@ export const Register = () => {
       setErrors(newErrors);
       return;
     }
-    if (!authClient) {
-      setErrors({ submit: 'Authentication service not ready. Please refresh the page.' });
-      return;
-    }
+    
     setIsLoading(true);
+    setErrors({});
+    
     try {
-      await authClient.login({
-        identityProvider: getNFIDProvider(),
-        maxTimeToLive: BigInt(7 * 24 * 60 * 60 * 1_000_000_000), // 7 days in nanoseconds
-        windowOpenerFeatures: 
-          `left=${window.screen.width/2 - 200},top=${window.screen.height/2 - 300},` +
-          `toolbar=0,location=0,menubar=0,width=400,height=600`,
-        onSuccess: async () => {
-          try {
-            // reconfigure your API service with the new identity
-            const identity = authClient.getIdentity();
-            const apiModule = await import('../../services/api.js');
-            apiModule.default.isAuthenticated = true;
-            apiModule.default.identity = identity;
-            apiModule.default.authClient = authClient;
-            
-            // initialize and register user on the canister if necessary
-            await icpUserService.initialize();
-            await icpUserService.registerUser();
-            
-            // store basic profile data
-            const profileData = {
-              fullName: fullName.trim(),
-              email: email.trim(),
-              hasBasicInfo: true,
-              timestamp: Date.now(),
-            };
-            await icpUserService.updateUserSettings({
-              profile_metadata: JSON.stringify(profileData),
-            });
-
-            // navigate to next step in your onboarding flow
-            navigate(fromInvite ? '/profile-setup' : '/partner-invite');
-          } catch (err) {
-            setErrors({ submit: 'Registration successful, but setup failed. Please try again.' });
-          } finally {
-            setIsLoading(false);
-          }
-        },
-        onError: () => {
-          setErrors({ submit: 'NFID authentication failed. Please try again.' });
-          setIsLoading(false);
-        },
-      });
+      // Use the integrated NFID authentication service
+      const { identity, authClient, api, regResult } = await registerUserWithNFID(fullName, email);
+      
+      // Navigate to next step in onboarding flow
+      navigate(fromInvite ? '/profile-setup' : '/partner-invite');
+      
     } catch (err) {
-      setErrors({ submit: 'Failed to start NFID authentication. Please try again.' });
+      if (err && err.code === 4001) {
+        // user closed or denied the request
+        setErrors({ submit: 'Authentication was cancelled.' });
+      } else {
+        setErrors({ submit: 'Registration failed. Please try again.' });
+      }
+    } finally {
       setIsLoading(false);
     }
   };

@@ -459,44 +459,519 @@
 }
 
 /* Responsive styles */
-@media (max-width: 768px) {
+
+/* Large screens and tablets (above 768px) */
+@media (min-width: 769px) {
+  .menu-frame {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+  
+  .menu-content {
+    max-width: 100%;
+    padding: 0 24px;
+  }
+  
+  .menu-header {
+    height: 80px;
+    padding: 0 24px;
+  }
+  
+  .menu-title {
+    font-size: 28px;
+  }
+  
+  .close-button {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    margin-right: 20px;
+  }
+  
+  .arrow-back {
+    width: 28px;
+    height: 28px;
+  }
+  
   .user-profile {
-    padding: 20px;
-    margin: 14px 14px 0;
+    padding: 28px;
+    margin: 24px 0 0;
+    border-radius: 24px;
+    min-height: 140px;
   }
   
   .avatar {
-    width: 85px;
-    height: 85px;
-    min-width: 85px;
-    min-height: 85px;
-    margin-right: 18px;
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    min-height: 100px;
+    margin-right: 24px;
   }
   
   .avatar span {
-    font-size: 32px;
+    font-size: 40px;
   }
   
   .user-name {
-    font-size: 20px;
+    font-size: 22px;
+    margin-bottom: 6px;
   }
   
   .user-email {
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.4;
   }
   
   .edit-profile-button {
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 56px;
     top: 16px;
     right: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+  }
+  
+  .menu-nav-items {
+    padding: 12px 0;
+  }
+  
+  .menu-item {
+    padding: 18px 24px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+  }
+  
+  .menu-text {
+    font-size: 18px;
+  }
+  
+  .menu-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 20px;
+  }
+  
+  .ai-section {
+    margin: 0 0 24px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 20px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  
+  .ai-stats {
+    gap: 12px;
+  }
+  
+  .ai-stat {
+    padding: 12px;
+  }
+  
+  .stat-value {
+    font-size: 18px;
+  }
+  
+  .stat-label {
+    font-size: 12px;
+  }
+  
+  .ai-controls {
+    gap: 12px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-width: 100px;
+  }
+  
+  .menu-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  
+  .logout-button {
+    padding: 18px;
+    font-size: 18px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+  }
+  
+  .logout-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+  }
+  
+  .app-version {
+    font-size: 16px;
+  }
+  
+  .copyright {
+    font-size: 14px;
   }
 }
 
-@media (max-width: 480px) {
+/* Extra large screens (above 1024px) */
+@media (min-width: 1025px) {
+  .menu-frame {
+    max-width: 520px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .menu-content {
+    padding: 0 32px;
+  }
+  
+  .menu-header {
+    height: 88px;
+    padding: 0 32px;
+  }
+  
+  .menu-title {
+    font-size: 32px;
+  }
+  
+  .close-button {
+    width: 56px;
+    height: 56px;
+    padding: 16px;
+    margin-right: 24px;
+  }
+  
+  .arrow-back {
+    width: 32px;
+    height: 32px;
+  }
+  
   .user-profile {
-    padding: 18px;
-    margin: 12px 12px 0;
+    padding: 32px;
+    margin: 28px 0 0;
+    border-radius: 28px;
+    min-height: 160px;
+  }
+  
+  .avatar {
+    width: 110px;
+    height: 110px;
+    min-width: 110px;
+    min-height: 110px;
+    margin-right: 28px;
+  }
+  
+  .avatar span {
+    font-size: 44px;
+  }
+  
+  .user-name {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .user-email {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  
+  .edit-profile-button {
+    width: 64px;
+    height: 64px;
+    top: 20px;
+    right: 20px;
+  }
+  
+  .edit-profile-button:hover {
+    transform: scale(1.08);
+  }
+  
+  .menu-nav-items {
+    padding: 16px 0;
+  }
+  
+  .menu-item {
+    padding: 20px 28px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+  }
+  
+  .menu-text {
+    font-size: 20px;
+  }
+  
+  .menu-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 24px;
+  }
+  
+  .ai-section {
+    margin: 0 0 28px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 22px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+  
+  .ai-stats {
+    gap: 16px;
+  }
+  
+  .ai-stat {
+    padding: 16px;
+  }
+  
+  .stat-value {
+    font-size: 20px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+  }
+  
+  .ai-controls {
+    gap: 16px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 14px 20px;
+    font-size: 16px;
+    min-width: 120px;
+  }
+  
+  .menu-badge {
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+  
+  .logout-button {
+    padding: 20px;
+    font-size: 20px;
+    border-radius: 18px;
+    margin-bottom: 36px;
+  }
+  
+  .logout-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 14px;
+  }
+  
+  .app-version {
+    font-size: 18px;
+  }
+  
+  .copyright {
+    font-size: 16px;
+  }
+}
+
+/* Ultra large screens (above 1440px) */
+@media (min-width: 1441px) {
+  .menu-frame {
+    max-width: 560px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .menu-content {
+    padding: 0 40px;
+  }
+  
+  .menu-header {
+    height: 96px;
+    padding: 0 40px;
+  }
+  
+  .menu-title {
+    font-size: 36px;
+  }
+  
+  .close-button {
+    width: 64px;
+    height: 64px;
+    padding: 20px;
+    margin-right: 28px;
+  }
+  
+  .arrow-back {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .user-profile {
+    padding: 36px;
+    margin: 32px 0 0;
+    border-radius: 32px;
+    min-height: 180px;
+  }
+  
+  .avatar {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+    min-height: 120px;
+    margin-right: 32px;
+  }
+  
+  .avatar span {
+    font-size: 48px;
+  }
+  
+  .user-name {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  
+  .user-email {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  
+  .edit-profile-button {
+    width: 72px;
+    height: 72px;
+    top: 24px;
+    right: 24px;
+  }
+  
+  .edit-profile-button:hover {
+    transform: scale(1.1);
+  }
+  
+  .menu-nav-items {
+    padding: 20px 0;
+  }
+  
+  .menu-item {
+    padding: 24px 32px;
+    margin-bottom: 16px;
+    border-radius: 20px;
+  }
+  
+  .menu-text {
+    font-size: 22px;
+  }
+  
+  .menu-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 28px;
+  }
+  
+  .ai-section {
+    margin: 0 0 32px;
+    padding: 28px;
+    border-radius: 28px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 24px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+  
+  .ai-stats {
+    gap: 20px;
+  }
+  
+  .ai-stat {
+    padding: 20px;
+  }
+  
+  .stat-value {
+    font-size: 22px;
+  }
+  
+  .stat-label {
+    font-size: 16px;
+  }
+  
+  .ai-controls {
+    gap: 20px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 16px 24px;
+    font-size: 18px;
+    min-width: 140px;
+  }
+  
+  .menu-badge {
+    font-size: 16px;
+    padding: 5px 12px;
+  }
+  
+  .logout-button {
+    padding: 24px;
+    font-size: 22px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .logout-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 16px;
+  }
+  
+  .app-version {
+    font-size: 20px;
+  }
+  
+  .copyright {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-content {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  
+  .menu-header {
+    height: 64px;
+    padding: 0 16px;
+  }
+  
+  .menu-title {
+    font-size: 24px;
+  }
+  
+  .user-profile {
+    padding: 20px;
+    margin: 16px 0 0;
+    border-radius: 16px;
+    min-height: 100px;
   }
   
   .avatar {
@@ -508,33 +983,499 @@
   }
   
   .avatar span {
+    font-size: 28px;
+  }
+  
+  .user-name {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  
+  .user-email {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  
+  .edit-profile-button {
+    width: 60px;
+    height: 44px;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+  }
+  
+  .menu-nav-items {
+    padding: 8px 0;
+  }
+  
+  .menu-item {
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+  }
+  
+  .menu-text {
+    font-size: 15px;
+  }
+  
+  .ai-section {
+    margin: 0 0 16px;
+    padding: 16px;
+  }
+}
+
+/* Medium mobile and small tablets (321px - 480px) */
+@media (min-width: 321px) and (max-width: 480px) {
+  .menu-content {
+    padding: 0 14px;
+  }
+  
+  .menu-header {
+    height: 62px;
+    padding: 0 14px;
+  }
+  
+  .menu-title {
+    font-size: 23px;
+  }
+  
+  .close-button {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    margin-right: 10px;
+  }
+  
+  .arrow-back {
+    width: 19px;
+    height: 19px;
+  }
+  
+  .user-profile {
+    padding: 17px;
+    margin: 13px 0 0;
+    border-radius: 15px;
+    min-height: 95px;
+  }
+  
+  .avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    min-height: 75px;
+    margin-right: 15px;
+  }
+  
+  .avatar span {
+    font-size: 26px;
+  }
+  
+  .user-name {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+  
+  .user-email {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  
+  .edit-profile-button {
+    width: 60px;
+    height: 46px;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2.5px 10px rgba(0, 0, 0, 0.25);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(1.06);
+  }
+  
+  .menu-nav-items {
+    padding: 7px 0;
+  }
+  
+  .menu-item {
+    padding: 15px 18px;
+    margin-bottom: 7px;
+    border-radius: 11px;
+  }
+  
+  .menu-text {
+    font-size: 14.5px;
+  }
+  
+  .menu-icon {
+    width: 21px;
+    height: 21px;
+    margin-right: 11px;
+  }
+  
+  .ai-section {
+    margin: 0 0 14px;
+    padding: 15px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 17px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 10.5px;
+    padding: 3.5px 7px;
+  }
+  
+  .ai-stats {
+    gap: 7px;
+  }
+  
+  .ai-stat {
+    padding: 7px;
+  }
+  
+  .stat-value {
+    font-size: 15px;
+  }
+  
+  .stat-label {
+    font-size: 9.5px;
+  }
+  
+  .ai-controls {
+    gap: 7px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    min-width: 65px;
+  }
+  
+  .menu-badge {
+    font-size: 9.5px;
+    padding: 1.5px 4.5px;
+  }
+}
+
+/* Large mobile and small tablets (481px - 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+  .menu-content {
+    padding: 0 18px;
+  }
+  
+  .menu-header {
+    height: 68px;
+    padding: 0 18px;
+  }
+  
+  .menu-title {
+    font-size: 26px;
+  }
+  
+  .close-button {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    margin-right: 14px;
+  }
+  
+  .arrow-back {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .user-profile {
+    padding: 22px;
+    margin: 18px 0 0;
+    border-radius: 18px;
+    min-height: 110px;
+  }
+  
+  .avatar {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    min-height: 85px;
+    margin-right: 18px;
+  }
+  
+  .avatar span {
     font-size: 30px;
   }
   
   .user-name {
     font-size: 19px;
+    margin-bottom: 5px;
   }
   
   .user-email {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.35;
   }
   
   .edit-profile-button {
-    width: 38px;
-    height: 38px;
+    width: 60px;
+    height: 50px;
     top: 14px;
     right: 14px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.04);
+}
+
+  .menu-nav-items {
+    padding: 9px 0;
+  }
+  
+  .menu-item {
+    padding: 17px 22px;
+    margin-bottom: 9px;
+    border-radius: 13px;
+  }
+  
+  .menu-text {
+    font-size: 16px;
+  }
+  
+  .menu-icon {
+    width: 23px;
+    height: 23px;
+    margin-right: 13px;
+  }
+  
+  .ai-section {
+    margin: 0 0 18px;
+    padding: 18px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 19px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  
+  .ai-stats {
+    gap: 9px;
+  }
+  
+  .ai-stat {
+    padding: 9px;
+  }
+  
+  .stat-value {
+    font-size: 16px;
+  }
+  
+  .stat-label {
+    font-size: 10px;
+  }
+  
+  .ai-controls {
+    gap: 9px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+  
+  .menu-badge {
+    font-size: 10px;
+    padding: 2px 5px;
   }
 }
 
-@media (max-width: 320px) {
+/* Medium tablets (601px - 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+  .menu-content {
+    padding: 0 20px;
+  }
+  
+  .menu-header {
+    height: 72px;
+    padding: 0 20px;
+  }
+  
+  .menu-title {
+    font-size: 28px;
+  }
+  
+  .close-button {
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    margin-right: 16px;
+  }
+  
+  .arrow-back {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .user-profile {
+    padding: 24px;
+    margin: 20px 0 0;
+    border-radius: 20px;
+    min-height: 120px;
+  }
+  
+  .avatar {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    min-height: 90px;
+    margin-right: 20px;
+  }
+  
+  .avatar span {
+    font-size: 32px;
+  }
+  
+  .user-name {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  
+  .user-email {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  
+  .edit-profile-button {
+    width: 60px;
+    height: 54px;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 2px 9px rgba(0, 0, 0, 0.16);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: scale(1.03);
+  }
+  
+  .menu-nav-items {
+    padding: 10px 0;
+  }
+  
   .menu-item {
-    padding: 12px 16px;
+    padding: 18px 24px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+  
+  .menu-text {
+    font-size: 17px;
+  }
+  
+  .menu-icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 15px;
+  }
+  
+  .ai-section {
+    margin: 0 0 20px;
+    padding: 20px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 21px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  
+  .ai-stats {
+    gap: 10px;
+  }
+  
+  .ai-stat {
+    padding: 10px;
+  }
+  
+  .stat-value {
+    font-size: 17px;
+  }
+  
+  .stat-label {
+    font-size: 11px;
+  }
+  
+  .ai-controls {
+    gap: 10px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 9px 13px;
+    font-size: 13px;
+    min-width: 75px;
+  }
+  
+  .menu-badge {
+    font-size: 11px;
+    padding: 2.5px 5.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-content {
+    padding: 0 12px;
+  }
+  
+  .menu-header {
+    height: 60px;
+    padding: 0 12px;
+  }
+  
+  .menu-title {
+    font-size: 22px;
+  }
+  
+  .close-button {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+  
+  .arrow-back {
+    width: 20px;
+    height: 20px;
   }
   
   .user-profile {
     padding: 16px;
-    margin: 10px 10px 0;
+    margin: 12px 0 0;
+    border-radius: 14px;
+    min-height: 90px;
+    position: relative;
   }
   
   .avatar {
@@ -546,28 +1487,65 @@
   }
   
   .avatar span {
-    font-size: 26px;
+    font-size: 24px;
+  }
+  
+  .user-info {
+    flex: 1;
+    min-width: 0;
   }
   
   .user-name {
-    font-size: 18px;
+    font-size: 16px;
+    margin-bottom: 2px;
+    line-height: 1.2;
   }
   
   .user-email {
     font-size: 12px;
+    line-height: 1.3;
+    word-break: break-word;
   }
   
   .edit-profile-button {
-    width: 56px;
-    height: 32px;
-    top: 10px;
-    right: 10px;
+    width: 60px;
+    height: 48px;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    z-index: 5;
   }
-
-  /* AI Section responsive */
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.1);
+  }
+  
+  .menu-nav-items {
+    padding: 6px 0;
+  }
+  
+  .menu-item {
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+  }
+  
+  .menu-text {
+    font-size: 14px;
+  }
+  
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+  }
+  
   .ai-section {
-    margin: 0 12px 16px;
-    padding: 12px;
+    margin: 0 0 12px;
+    padding: 14px;
   }
 
   .ai-section-header h3 {
@@ -609,6 +1587,280 @@
   .menu-badge {
     font-size: 9px;
     padding: 1px 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .menu-content {
+    padding: 0 8px;
+  }
+  
+  .menu-header {
+    height: 56px;
+    padding: 0 8px;
+  }
+  
+  .menu-title {
+    font-size: 20px;
+  }
+  
+  .close-button {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    margin-right: 12px;
+  }
+  
+  .arrow-back {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .user-profile {
+    padding: 12px;
+    margin: 8px 0 0;
+    border-radius: 12px;
+    min-height: 80px;
+  }
+  
+  .avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    margin-right: 12px;
+  }
+  
+  .avatar span {
+    font-size: 20px;
+  }
+  
+  .user-name {
+    font-size: 15px;
+    margin-bottom: 1px;
+  }
+  
+  .user-email {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  
+  .edit-profile-button {
+    width: 60px;
+    height: 52px;
+    top: 6px;
+    right: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.15);
+  }
+  
+  .menu-nav-items {
+    padding: 4px 0;
+  }
+  
+  .menu-item {
+    padding: 12px 14px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+  }
+  
+  .menu-text {
+    font-size: 13px;
+  }
+  
+  .menu-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+  }
+  
+  .ai-section {
+    margin: 0 0 8px;
+    padding: 12px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 15px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+  
+  .ai-stats {
+    gap: 4px;
+  }
+  
+  .ai-stat {
+    padding: 4px;
+  }
+  
+  .stat-value {
+    font-size: 12px;
+  }
+  
+  .stat-label {
+    font-size: 8px;
+  }
+  
+  .ai-controls {
+    gap: 4px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 4px 6px;
+    font-size: 10px;
+    min-width: 50px;
+  }
+  
+  .menu-badge {
+    font-size: 8px;
+    padding: 1px 3px;
+  }
+}
+
+@media (max-width: 320px) {
+  .menu-content {
+    padding: 0 6px;
+  }
+  
+  .menu-header {
+    height: 52px;
+    padding: 0 6px;
+  }
+  
+  .menu-title {
+    font-size: 18px;
+  }
+  
+  .close-button {
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    margin-right: 8px;
+  }
+  
+  .arrow-back {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .user-profile {
+    padding: 10px;
+    margin: 6px 0 0;
+    border-radius: 10px;
+    min-height: 70px;
+  }
+  
+  .avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    margin-right: 10px;
+  }
+  
+  .avatar span {
+    font-size: 18px;
+  }
+  
+  .user-name {
+    font-size: 14px;
+    margin-bottom: 1px;
+  }
+  
+  .user-email {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  
+  .edit-profile-button {
+    width: 60px;
+    height: 56px;
+    top: 4px;
+    right: 4px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  }
+  
+  .edit-profile-button:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(1.2);
+  }
+  
+  .menu-nav-items {
+    padding: 2px 0;
+  }
+  
+  .menu-item {
+    padding: 10px 12px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+  }
+  
+  .menu-text {
+    font-size: 12px;
+  }
+  
+  .menu-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+  }
+  
+  .ai-section {
+    margin: 0 0 6px;
+    padding: 10px;
+  }
+  
+  .ai-section-header h3 {
+    font-size: 14px;
+  }
+  
+  .ai-status-indicator {
+    font-size: 8px;
+    padding: 2px 4px;
+  }
+  
+  .ai-stats {
+    gap: 3px;
+  }
+  
+  .ai-stat {
+    padding: 3px;
+  }
+  
+  .stat-value {
+    font-size: 11px;
+  }
+  
+  .stat-label {
+    font-size: 7px;
+  }
+  
+  .ai-controls {
+    gap: 3px;
+  }
+  
+  .ai-toggle,
+  .ai-action {
+    padding: 3px 5px;
+    font-size: 9px;
+    min-width: 45px;
+  }
+  
+  .menu-badge {
+    font-size: 7px;
+    padding: 1px 2px;
   }
 }
 
